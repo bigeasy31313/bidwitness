@@ -36,6 +36,10 @@
   .btn:hover{background:#000;}
   .btn[disabled]{opacity:.55;cursor:default;}
   .btn-danger{background:var(--danger);}
+  .btn-primary{background:var(--accent);font-size:16px;padding:15px 26px;}
+  .btn-primary:hover{background:#0a4fd6;}
+  .actionzone{margin-top:18px;}
+  .actionzone .note{margin-top:10px;}
   .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);}
   .confirm{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px;}
   .confirm p{margin-bottom:14px;}
@@ -65,6 +69,14 @@
       <p><strong id="who"></strong></p>
       <p id="planline"></p>
       <p id="periodline"></p>
+      <div id="subscribezone" class="actionzone hidden">
+        <a class="btn btn-primary" id="subscribebtn" href="#" rel="noopener"></a>
+        <p class="note" id="subscribenote"></p>
+      </div>
+      <div id="billingzone" class="actionzone hidden">
+        <button class="btn" id="billingbtn" type="button"></button>
+        <p class="note" id="billingresult"></p>
+      </div>
       <div id="cancelzone" style="margin-top:16px;">
         <button class="btn btn-ghost" id="cancelbtn" type="button"></button>
         <div class="confirm" id="confirmbox">
@@ -155,6 +167,50 @@
     document.getElementById('listframe').src=listUrl;
     document.getElementById('fulllink').href=listUrl;
 
+    // Subscribe / resubscribe (Stripe Payment Link; prefilled_email is a
+    // documented Payment Links URL parameter — docs.stripe.com/payment-links/customize).
+    var PAYLINK='https://buy.stripe.com/cNidR98PLfl1gJ4aWPcAo01?prefilled_email='+encodeURIComponent(email);
+    var subZone=document.getElementById('subscribezone');
+    var subBtn=document.getElementById('subscribebtn');
+    var subNote=document.getElementById('subscribenote');
+    function showSubscribe(label){
+      subBtn.textContent=label;
+      subZone.classList.remove('hidden');
+      if(demo){
+        subBtn.href='#';
+        subNote.textContent='Master demo — this subscribe button is simulated. Clicking it does nothing and no checkout opens.';
+        subBtn.onclick=function(ev){ ev.preventDefault(); subNote.textContent='Master demo — subscribe simulated. Nothing happened, no checkout opened, and no charge was made.'; };
+      } else {
+        subBtn.href=PAYLINK;
+        subNote.textContent='Secure checkout by Stripe, with your email prefilled. Please check out with '+email+' so your membership matches this account. Cancel any time from this page.';
+      }
+    }
+    if(stage==='trial') showSubscribe(demo ? 'Subscribe — $299/month (demo)' : 'Subscribe — $299/month');
+    else if(stage==='canceled') showSubscribe('Resubscribe — $299/month');
+    else if(demo) showSubscribe('Subscribe — $299/month (demo)');
+
+    // Manage billing (active / past_due): ask n8n for a Stripe customer
+    // portal session; on any failure show the honest email fallback.
+    var billZone=document.getElementById('billingzone');
+    var billBtn=document.getElementById('billingbtn');
+    var billResult=document.getElementById('billingresult');
+    if(stage==='active' || stage==='past_due'){
+      billZone.classList.remove('hidden');
+      billBtn.textContent=demo ? 'Manage billing (demo)' : 'Manage billing';
+      if(stage==='past_due' && !demo) billResult.textContent='Your last payment did not go through. Update your card to keep your briefs coming.';
+      billBtn.addEventListener('click',function(){
+        billBtn.disabled=true; billBtn.textContent='Working…';
+        call('billing').then(function(r){
+          if(r && r.ok && r.url){ location.href=r.url; return; }
+          billBtn.disabled=false; billBtn.textContent=demo ? 'Manage billing (demo)' : 'Manage billing';
+          billResult.textContent=(r && r.message) || 'Online card update is not available right now. Email hello@bidwitness.com and we will help you update your card the same day.';
+        }).catch(function(){
+          billBtn.disabled=false; billBtn.textContent=demo ? 'Manage billing (demo)' : 'Manage billing';
+          billResult.textContent='That request did not reach our system, so nothing was changed. Email hello@bidwitness.com and we will help you update your card the same day.';
+        });
+      });
+    }
+
     var zone=document.getElementById('cancelzone');
     var btn=document.getElementById('cancelbtn');
     var box=document.getElementById('confirmbox');
@@ -185,7 +241,7 @@
           box.style.display='none';
           result.textContent=r.message || 'Done. Your membership has been canceled.';
           if(demo || r.demo){ btn.style.display=''; cbtn.disabled=false; cbtn.textContent='Yes, simulate cancel'; }
-          else document.getElementById('stagebadge').textContent='Canceled';
+          else { document.getElementById('stagebadge').textContent='Canceled'; billZone.classList.add('hidden'); showSubscribe('Resubscribe — $299/month'); }
         } else {
           cbtn.disabled=false; cbtn.textContent='Try again';
           result.textContent=(r && r.message) || 'We could not complete that just now, and nothing was changed. Email hello@bidwitness.com and we will cancel it by hand the same day.';

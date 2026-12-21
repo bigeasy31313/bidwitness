@@ -890,11 +890,11 @@
       <div class="per">per month &middot; one metro, one trade</div>
       <ul>
         <li><strong>Exclusive:</strong> one subscriber per trade, per metro</li>
-        <li>Weekly brief every Monday</li>
+        <li>Weekly brief every Monday, full live list in your account any day</li>
         <li>Every job above your value floor</li>
         <li>General contractor named and phoned on every row</li>
         <li>First two briefs free, then $299 a month</li>
-        <li>Cancel any time, no contract</li>
+        <li>Cancel any time in your account, no contract, no call</li>
       </ul>
       <a class="cta" href="https://buy.stripe.com/cNidR98PLfl1gJ4aWPcAo01" style="display:block;margin-top:22px;text-align:center;">Start &mdash; two briefs free</a>
       <p style="margin:14px 0 0;font-size:12.5px;line-height:1.5;color:#6b7684;text-align:center;">Need a second metro or trade? Reply to any brief and we&rsquo;ll set it up.</p>
@@ -1013,12 +1013,27 @@
       var p=document.createElement('p');
       p.style.cssText='margin:0 0 18px;color:#c9d4e6;';
       p.textContent='We will confirm coverage for '+city+' and reply from hello@bidwitness.com, usually the same day. Your first two briefs are free.';
+      var known=['Chicago','New York','Austin','Seattle','Washington DC','New Orleans','Cincinnati'];
+      var p2=document.createElement('p');
+      p2.style.cssText='margin:0 0 18px;color:#c9d4e6;';
+      var login=document.createElement('a');
+      login.href='/login'; login.textContent='Member login';
+      login.style.cssText='color:#6f9bff;font-weight:600;';
+      if(known.indexOf(city)>-1){
+        p2.appendChild(document.createTextNode('Your account is already set up: go to '));
+        p2.appendChild(login);
+        p2.appendChild(document.createTextNode(', enter this same email, and we\u2019ll email your personal link \u2014 full live list for your metro and trade, and a stop-trial button, no password.'));
+      } else {
+        p2.appendChild(document.createTextNode('Once we confirm coverage for '+city+', your account will be ready: go to '));
+        p2.appendChild(login);
+        p2.appendChild(document.createTextNode(', enter this same email, and we\u2019ll email your personal link \u2014 full live list for your metro and trade, and a stop-trial button, no password.'));
+      }
       var a=document.createElement('a');
       a.href=briefUrl(city,trade);
       a.className='cta';
       a.style.cssText='display:inline-block;';
       a.textContent="See this week's sample brief";
-      card.appendChild(kick); card.appendChild(h); card.appendChild(p); card.appendChild(a);
+      card.appendChild(kick); card.appendChild(h); card.appendChild(p); card.appendChild(p2); card.appendChild(a);
       if(f.parentNode) f.parentNode.replaceChild(card,f);
       if(card.scrollIntoView) card.scrollIntoView({block:'center',behavior:'smooth'});
     }

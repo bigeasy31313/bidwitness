@@ -126,7 +126,9 @@
       return fail('We could not load your account just now. Nothing was changed. Try again in a few minutes, or email hello@bidwitness.com.');
     }
     stage=j.stage||'';
-    dek.textContent='Your full live list, your plan, and your cancel control — all in one place.';
+    var demo=!!j.demo;
+    dek.textContent=demo ? 'Master demo — this is exactly how a paid BidWitness account looks. No real membership, no billing, and cancel is simulated.'
+      : 'Your full live list, your plan, and your cancel control — all in one place.';
     panel.classList.remove('hidden');
     document.getElementById('stagebadge').textContent=
       stage==='trial' ? 'Free trial' :
@@ -134,6 +136,7 @@
       stage==='past_due' ? 'Payment past due' :
       stage==='canceled' ? 'Membership canceled' :
       stage==='unsubscribed' ? 'Unsubscribed' : stage;
+    if(demo) document.getElementById('stagebadge').textContent+=' · Master demo';
     document.getElementById('who').textContent=email+' — '+j.city+' · '+j.trade;
     var plan=document.getElementById('planline');
     var period=document.getElementById('periodline');
@@ -141,7 +144,8 @@
       plan.textContent='Free trial: '+(j.briefs_sent||0)+' of 2 free briefs sent. No charge unless you subscribe after your free briefs.';
     } else if(stage==='active' || stage==='past_due'){
       plan.textContent='BidWitness membership: $299/month, one metro · one trade · one subscriber.';
-      period.textContent=j.period_end ? ('Current period ends '+j.period_end+'. Cancel any time; you keep access through the end of the period you paid for.')
+      period.textContent=demo ? 'Master demo account — no billing period, no charge, and this account is never emailed a brief or counted as a subscriber. Cancel below is simulated and changes nothing.'
+        : j.period_end ? ('Current period ends '+j.period_end+'. Cancel any time; you keep access through the end of the period you paid for.')
         : 'Cancel any time; you keep access through the end of the period you paid for.';
     } else {
       plan.textContent='This membership is not active, so no further briefs will be sent and nothing will be charged.';
@@ -164,8 +168,9 @@
       cbtn.textContent='Yes, stop my trial';
     } else if(stage==='active' || stage==='past_due'){
       btn.textContent='Cancel membership';
-      ctext.textContent='Cancel your BidWitness membership? Renewal stops, and you keep access through the end of the period you already paid for. Your metro/trade slot then opens to the next subscriber.';
-      cbtn.textContent='Yes, cancel my membership';
+      ctext.textContent=demo ? 'Master demo — this walks through the paid cancel flow, but it is simulated: no Stripe call, nothing changes, and the demo stays active.'
+        : 'Cancel your BidWitness membership? Renewal stops, and you keep access through the end of the period you already paid for. Your metro/trade slot then opens to the next subscriber.';
+      cbtn.textContent=demo ? 'Yes, simulate cancel' : 'Yes, cancel my membership';
     } else {
       zone.style.display='none';
       return;
@@ -179,7 +184,8 @@
         if(r && r.ok){
           box.style.display='none';
           result.textContent=r.message || 'Done. Your membership has been canceled.';
-          document.getElementById('stagebadge').textContent='Canceled';
+          if(demo || r.demo){ btn.style.display=''; cbtn.disabled=false; cbtn.textContent='Yes, simulate cancel'; }
+          else document.getElementById('stagebadge').textContent='Canceled';
         } else {
           cbtn.disabled=false; cbtn.textContent='Try again';
           result.textContent=(r && r.message) || 'We could not complete that just now, and nothing was changed. Email hello@bidwitness.com and we will cancel it by hand the same day.';

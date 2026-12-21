@@ -2,9 +2,9 @@
   "city": "Chicago",
   "trade": "roofing",
   "days": 30,
-  "jobs": 571,
-  "value": 201610623,
-  "updated_at": "2026-12-14T09:26:25Z",
+  "jobs": 561,
+  "value": 166502724,
+  "updated_at": "2026-12-21T09:26:23Z",
   "source": "City of Chicago open data",
   "how": "Jobs in the last 30 days that have a permit and a general contractor named, but no roofing contractor attached."
 }

@@ -553,7 +553,7 @@
       return b.val-a.val;
     });
     $('s-src').textContent = data.source;
-    var shown = rows.slice(0,60);
+    var shown = (qs.get('show')==='all') ? rows : rows.slice(0,60);
     var totalVal = rows.reduce(function(a,r){return a+r.val;},0);
     var largest = rows.reduce(function(a,r){return Math.max(a,r.val);},0);
     $('k1').textContent = data.rows.length.toLocaleString();
@@ -578,7 +578,8 @@
         + '</tr>';
     }).join('');
     var extra='';
-    if(rows.length>shown.length) extra='<p class="more">Showing the '+shown.length+' strongest of '+rows.length+' matching jobs. Your emailed brief carries the full list.</p>';
+    if(rows.length>shown.length) extra='<p class="more">Showing the '+shown.length+' strongest of '+rows.length+' matching jobs. Your Monday brief carries the 40 strongest; subscribers see the full live list in their account.</p>';
+    else if(rows.length) extra='<p class="more">Showing all '+rows.length+' matching jobs, live now.</p>';
     $('tablearea').innerHTML = head+body+'</tbody></table>'+extra;
 
     $('method').innerHTML = '<b>How this was built.</b> Queried live against '+esc(data.source)+' at '+esc($('s-time').textContent)+'. '

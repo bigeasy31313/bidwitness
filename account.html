@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your BidWitness Account — BidWitness</title>
+<meta name="description" content="See the full live BidWitness job list for your metro and trade, check your membership, and cancel any time.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b5fff">
+<style>
+  @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/barlow-condensed-700.woff2') format('woff2');}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/inter-var.woff2') format('woff2');}
+  :root{--ink:#0c1116;--mid:#5b6472;--line:#e4e8ee;--wash:#f5f7fa;--accent:#0b5fff;--tint:#eaf1ff;--danger:#b42318;
+    --display:'Barlow Condensed',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#fff;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.55;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+  nav{border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;height:64px;}
+  .logo{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:22px;font-weight:700;color:var(--ink);text-decoration:none;}
+  .logo .mark{width:21px;height:21px;border-radius:5px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .logo span{color:var(--accent);}
+  main{padding:48px 0 64px;}
+  h1{font-family:var(--display);font-size:clamp(38px,5vw,56px);font-weight:700;line-height:1;margin-bottom:14px;}
+  h2{font-family:var(--display);font-size:30px;font-weight:700;margin:36px 0 10px;}
+  .dek{font-size:17px;color:var(--mid);max-width:640px;margin-bottom:24px;line-height:1.6;}
+  .card{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:20px;max-width:720px;}
+  .card p{margin:4px 0;font-size:15px;}
+  .badge{display:inline-block;background:var(--tint);color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin-bottom:10px;}
+  .btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;font-family:var(--body);font-size:15px;font-weight:600;padding:13px 22px;border-radius:8px;text-decoration:none;}
+  .btn:hover{background:#000;}
+  .btn[disabled]{opacity:.55;cursor:default;}
+  .btn-danger{background:var(--danger);}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line);}
+  .confirm{display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px;}
+  .confirm p{margin-bottom:14px;}
+  .rowbtns{display:flex;gap:10px;flex-wrap:wrap;}
+  .note{font-size:13px;color:var(--mid);margin-top:16px;line-height:1.65;max-width:640px;}
+  .note a,.dek a{color:var(--accent);font-weight:600;text-decoration:none;}
+  iframe{width:100%;height:900px;border:1px solid var(--line);border-radius:12px;background:#fff;}
+  footer{border-top:1px solid #1d242c;background:var(--ink);padding:26px 0;font-size:12px;color:#68737f;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  footer a{color:#8b96a4;text-decoration:none;}
+  .fl{display:flex;gap:16px;flex-wrap:wrap;}
+  .hidden{display:none;}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/"><span class="mark" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 10.5V1.5h4.2c1.5 0 2.4.8 2.4 2 0 .9-.5 1.6-1.2 1.9 1 .2 1.7 1 1.7 2.2 0 1.7-1.2 2.9-3 2.9H1Z" fill="#fff"/></svg></span>Bid<span>Witness</span></a>
+</div></nav>
+
+<main><div class="wrap">
+  <h1>Your BidWitness account.</h1>
+  <p class="dek" id="dek">Loading your membership&hellip;</p>
+
+  <div id="panel" class="hidden">
+    <div class="card">
+      <span class="badge" id="stagebadge"></span>
+      <p><strong id="who"></strong></p>
+      <p id="planline"></p>
+      <p id="periodline"></p>
+      <div id="cancelzone" style="margin-top:16px;">
+        <button class="btn btn-ghost" id="cancelbtn" type="button"></button>
+        <div class="confirm" id="confirmbox">
+          <p id="confirmtext"></p>
+          <div class="rowbtns">
+            <button class="btn btn-danger" id="confirmbtn" type="button"></button>
+            <button class="btn btn-ghost" id="keepbtn" type="button">Keep my membership</button>
+          </div>
+        </div>
+        <p class="note" id="cancelresult"></p>
+      </div>
+    </div>
+
+    <h2>Full live list</h2>
+    <p class="dek">Every matching job for your metro and trade, <strong>live now</strong> — counts may differ slightly from Monday&rsquo;s brief as new permits are filed. <a id="fulllink" href="#" target="_blank" rel="noopener">Open the full list in its own tab</a>.</p>
+    <iframe id="listframe" title="Full live BidWitness job list"></iframe>
+  </div>
+
+  <p class="note">This page opens from the personal account link in your Monday brief — there is no password. Anyone holding that link can view this page and cancel, so treat it like a receipt link. Questions: <a href="mailto:hello@bidwitness.com">hello@bidwitness.com</a>.</p>
+</div></main>
+
+<footer><div class="wrap">
+  <div>BidWitness &mdash; permit intelligence for specialty contractors.<br>Operated by Theta Work Labs LLC, 901 N State St. Ste. N, Jackson, MS 39202.</div>
+  <div class="fl">
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a>
+    <a href="mailto:hello@bidwitness.com">Contact</a>
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  var HOOK='https://bidwitness.app.n8n.cloud/webhook/bidwitness-account';
+  var qs=new URLSearchParams(location.search);
+  var email=(qs.get('e')||qs.get('email')||'').trim().toLowerCase();
+  var token=(qs.get('t')||'').trim().toLowerCase();
+  var dek=document.getElementById('dek');
+  var panel=document.getElementById('panel');
+
+  function fail(msg){ dek.textContent=msg; }
+
+  if(!email || email.indexOf('@')<1 || !token){
+    fail('This page needs the personal account link from your Monday brief email. Open that link, or email hello@bidwitness.com and we will help you directly.');
+    return;
+  }
+
+  function call(action){
+    var url=HOOK+'?e='+encodeURIComponent(email)+'&t='+encodeURIComponent(token)+'&action='+action;
+    return fetch(url,{cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('status '+r.status);
+      return r.json();
+    });
+  }
+
+  var stage='';
+  call('status').then(function(j){
+    if(!j || !j.ok){
+      if(j && j.reason==='bad_token') return fail('This account link is not valid — nothing was changed. Use the link from your most recent Monday brief, or email hello@bidwitness.com.');
+      if(j && j.reason==='not_found') return fail('We could not find a BidWitness membership for '+email+'. Email hello@bidwitness.com and we will sort it out.');
+      return fail('We could not load your account just now. Nothing was changed. Try again in a few minutes, or email hello@bidwitness.com.');
+    }
+    stage=j.stage||'';
+    dek.textContent='Your full live list, your plan, and your cancel control — all in one place.';
+    panel.classList.remove('hidden');
+    document.getElementById('stagebadge').textContent=
+      stage==='trial' ? 'Free trial' :
+      stage==='active' ? 'Membership active' :
+      stage==='past_due' ? 'Payment past due' :
+      stage==='canceled' ? 'Membership canceled' :
+      stage==='unsubscribed' ? 'Unsubscribed' : stage;
+    document.getElementById('who').textContent=email+' — '+j.city+' · '+j.trade;
+    var plan=document.getElementById('planline');
+    var period=document.getElementById('periodline');
+    if(stage==='trial'){
+      plan.textContent='Free trial: '+(j.briefs_sent||0)+' of 2 free briefs sent. No charge unless you subscribe after your free briefs.';
+    } else if(stage==='active' || stage==='past_due'){
+      plan.textContent='BidWitness membership: $299/month, one metro · one trade · one subscriber.';
+      period.textContent=j.period_end ? ('Current period ends '+j.period_end+'. Cancel any time; you keep access through the end of the period you paid for.')
+        : 'Cancel any time; you keep access through the end of the period you paid for.';
+    } else {
+      plan.textContent='This membership is not active, so no further briefs will be sent and nothing will be charged.';
+    }
+
+    var listUrl='/live/brief.html?city='+encodeURIComponent(j.city)+'&trade='+encodeURIComponent(j.trade)+'&show=all';
+    document.getElementById('listframe').src=listUrl;
+    document.getElementById('fulllink').href=listUrl;
+
+    var zone=document.getElementById('cancelzone');
+    var btn=document.getElementById('cancelbtn');
+    var box=document.getElementById('confirmbox');
+    var ctext=document.getElementById('confirmtext');
+    var cbtn=document.getElementById('confirmbtn');
+    var result=document.getElementById('cancelresult');
+
+    if(stage==='trial'){
+      btn.textContent='Stop my trial briefs';
+      ctext.textContent='Stop the free trial briefs for '+email+'? No charge has been made and none will be.';
+      cbtn.textContent='Yes, stop my trial';
+    } else if(stage==='active' || stage==='past_due'){
+      btn.textContent='Cancel membership';
+      ctext.textContent='Cancel your BidWitness membership? Renewal stops, and you keep access through the end of the period you already paid for. Your metro/trade slot then opens to the next subscriber.';
+      cbtn.textContent='Yes, cancel my membership';
+    } else {
+      zone.style.display='none';
+      return;
+    }
+
+    btn.addEventListener('click',function(){ box.style.display='block'; btn.style.display='none'; });
+    document.getElementById('keepbtn').addEventListener('click',function(){ box.style.display='none'; btn.style.display=''; });
+    cbtn.addEventListener('click',function(){
+      cbtn.disabled=true; cbtn.textContent='Working…';
+      call('cancel').then(function(r){
+        if(r && r.ok){
+          box.style.display='none';
+          result.textContent=r.message || 'Done. Your membership has been canceled.';
+          document.getElementById('stagebadge').textContent='Canceled';
+        } else {
+          cbtn.disabled=false; cbtn.textContent='Try again';
+          result.textContent=(r && r.message) || 'We could not complete that just now, and nothing was changed. Email hello@bidwitness.com and we will cancel it by hand the same day.';
+        }
+      }).catch(function(){
+        cbtn.disabled=false; cbtn.textContent='Try again';
+        result.textContent='That request did not reach our system, so nothing was changed. Email hello@bidwitness.com and we will cancel it by hand the same day.';
+      });
+    });
+  }).catch(function(){
+    fail('We could not load your account just now. Nothing was changed. Try again in a few minutes, or email hello@bidwitness.com.');
+  });
+})();
+</script>
+</body>
+</html>

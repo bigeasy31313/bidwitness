@@ -83,13 +83,13 @@
     <iframe id="listframe" title="Full live BidWitness job list"></iframe>
   </div>
 
-  <p class="note">This page opens from the personal account link in your Monday brief — there is no password. Anyone holding that link can view this page and cancel, so treat it like a receipt link. Questions: <a href="mailto:hello@bidwitness.com">hello@bidwitness.com</a>.</p>
+  <p class="note">This page opens from your personal account link — there is no password. Lost your link? Get a fresh one at <a href="/login">Member login</a>. Anyone holding that link can view this page and cancel, so treat it like a receipt link. Questions: <a href="mailto:hello@bidwitness.com">hello@bidwitness.com</a>.</p>
 </div></main>
 
 <footer><div class="wrap">
   <div>BidWitness &mdash; permit intelligence for specialty contractors.<br>Operated by Theta Work Labs LLC, 901 N State St. Ste. N, Jackson, MS 39202.</div>
   <div class="fl">
-    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a>
+    <a href="/login">Member login</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a>
     <a href="mailto:hello@bidwitness.com">Contact</a>
   </div>
 </div></footer>
@@ -106,7 +106,7 @@
   function fail(msg){ dek.textContent=msg; }
 
   if(!email || email.indexOf('@')<1 || !token){
-    fail('This page needs the personal account link from your Monday brief email. Open that link, or email hello@bidwitness.com and we will help you directly.');
+    fail('This page needs the personal account link from your Monday brief email. Open that link, or go to bidwitness.com/login to have a fresh link emailed to you.');
     return;
   }
 
@@ -121,7 +121,7 @@
   var stage='';
   call('status').then(function(j){
     if(!j || !j.ok){
-      if(j && j.reason==='bad_token') return fail('This account link is not valid — nothing was changed. Use the link from your most recent Monday brief, or email hello@bidwitness.com.');
+      if(j && j.reason==='bad_token') return fail('This account link is not valid — nothing was changed. Use the link from your most recent Monday brief, or go to bidwitness.com/login for a fresh link.');
       if(j && j.reason==='not_found') return fail('We could not find a BidWitness membership for '+email+'. Email hello@bidwitness.com and we will sort it out.');
       return fail('We could not load your account just now. Nothing was changed. Try again in a few minutes, or email hello@bidwitness.com.');
     }

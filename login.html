@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Member Login — BidWitness</title>
+<meta name="description" content="Get your personal BidWitness account link emailed to you. No password needed.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b5fff">
+<style>
+  @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/barlow-condensed-700.woff2') format('woff2');}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('/fonts/inter-var.woff2') format('woff2');}
+  :root{--ink:#0c1116;--mid:#5b6472;--line:#e4e8ee;--wash:#f5f7fa;--accent:#0b5fff;--tint:#eaf1ff;
+    --display:'Barlow Condensed',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#fff;color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.55;}
+  .wrap{max-width:720px;margin:0 auto;padding:0 24px;}
+  nav{border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:22px;font-weight:700;color:var(--ink);text-decoration:none;}
+  .logo .mark{width:21px;height:21px;border-radius:5px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .logo span{color:var(--accent);}
+  .navlink{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;}
+  main{padding:64px 0 76px;}
+  h1{font-family:var(--display);font-size:clamp(38px,5vw,56px);font-weight:700;line-height:1;margin-bottom:16px;}
+  .dek{font-size:17px;color:var(--mid);max-width:520px;margin-bottom:28px;line-height:1.6;}
+  label{display:block;font-size:14px;font-weight:600;margin-bottom:8px;}
+  input[type=email]{width:100%;max-width:440px;font-family:var(--body);font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:8px;margin-bottom:16px;}
+  input[type=email]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+  .btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:#fff;font-family:var(--body);font-size:15px;font-weight:600;padding:14px 24px;border-radius:8px;}
+  .btn:hover{background:#000;}
+  .btn[disabled]{opacity:.55;cursor:default;}
+  .note{font-size:13px;color:var(--mid);margin-top:22px;line-height:1.65;max-width:520px;}
+  .note a{color:var(--accent);font-weight:600;text-decoration:none;}
+  #result{display:none;background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:14px 16px;max-width:520px;font-size:15px;margin-top:20px;}
+  footer{border-top:1px solid #1d242c;background:var(--ink);padding:26px 0;font-size:12px;color:#68737f;}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  footer a{color:#8b96a4;text-decoration:none;}
+  footer a:hover{color:#fff;}
+  .fl{display:flex;gap:16px;flex-wrap:wrap;}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="/"><span class="mark" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 10.5V1.5h4.2c1.5 0 2.4.8 2.4 2 0 .9-.5 1.6-1.2 1.9 1 .2 1.7 1 1.7 2.2 0 1.7-1.2 2.9-3 2.9H1Z" fill="#fff"/></svg></span>Bid<span>Witness</span></a>
+  <a class="navlink" href="/login">Member login</a>
+</div></nav>
+<main><div class="wrap">
+  <h1>Member login.</h1>
+  <p class="dek">No password. Enter the email on your BidWitness account and we will email you your personal account link — the same link that rides in your Monday brief.</p>
+  <form id="loginform">
+    <label for="email">Email address</label>
+    <input type="email" id="email" name="email" autocomplete="email" required placeholder="you@company.com">
+    <div><button class="btn" id="go" type="submit">Email me my account link</button></div>
+  </form>
+  <p id="result" role="status"></p>
+  <p class="note">Anyone holding your account link can view your account page and cancel, so treat it like a receipt link and do not forward it. Not a member yet? <a href="/#request">Get two free briefs</a>. Questions: <a href="mailto:hello@bidwitness.com">hello@bidwitness.com</a>.</p>
+</div></main>
+<footer><div class="wrap">
+  <div>BidWitness &mdash; permit intelligence for specialty contractors.<br>Operated by Theta Work Labs LLC, 901 N State St. Ste. N, Jackson, MS 39202.</div>
+  <div class="fl">
+    <a href="/login">Member login</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a>
+    <a href="mailto:hello@bidwitness.com">Contact</a>
+  </div>
+</div></footer>
+<script>
+(function(){
+  var HOOK='https://bidwitness.app.n8n.cloud/webhook/bidwitness-account';
+  var form=document.getElementById('loginform');
+  var btn=document.getElementById('go');
+  var result=document.getElementById('result');
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var email=document.getElementById('email').value.trim().toLowerCase();
+    btn.disabled=true; btn.textContent='Sending…';
+    fetch(HOOK+'?e='+encodeURIComponent(email)+'&action=request_link',{cache:'no-store'})
+      .catch(function(){})
+      .then(function(){
+        result.textContent='If that email has a BidWitness account, your link is on its way. Check your inbox (and spam folder) in a few minutes.';
+        result.style.display='block';
+        btn.disabled=false; btn.textContent='Email me my account link';
+      });
+  });
+})();
+</script>
+</body>
+</html>

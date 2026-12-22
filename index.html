@@ -475,27 +475,6 @@
   .rr-secondary{background:transparent;color:#fff;border:1px solid #3a5176;}
   .rr-secondary:hover{border-color:#6f9bff;}
 
-  /* live brief frame */
-  .brief-frame{
-    border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;
-    box-shadow:0 30px 70px -34px rgba(12,17,22,.35);
-  }
-  .brief-frame .bf-bar{
-    display:flex;align-items:center;gap:8px;background:var(--wash);
-    border-bottom:1px solid var(--line);padding:11px 16px;
-  }
-  .bf-bar .dotty{width:10px;height:10px;border-radius:50%;}
-  .bf-bar .url{
-    margin-left:8px;font-size:12px;color:var(--mid);background:#fff;border:1px solid var(--line);
-    border-radius:6px;padding:4px 10px;font-family:ui-monospace,Menlo,monospace;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .bf-live{
-    margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--good);
-    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
-  }
-  .bf-live i{width:7px;height:7px;border-radius:50%;background:#37c978;animation:blip 1.8s infinite;}
-  .brief-frame iframe{width:100%;height:560px;border:0;display:block;background:#fff;}
 
   /* permit duo + pricing exclusivity */
   .permit-duo{display:grid;grid-template-columns:1.25fr .75fr;gap:20px;margin-top:44px;align-items:stretch;}
@@ -562,7 +541,6 @@
     .compare th:nth-child(2),.compare td:nth-child(2){display:none;}
     .compare .us{padding-left:10px;}
     .navright .navlink{display:none;}
-    .brief-frame iframe{height:620px;}
     .radar-panel{padding:20px;}
     .radar-result .rr-actions a{flex:1;text-align:center;}
     .final{padding:64px 0;}
@@ -665,7 +643,7 @@
       </p>
       <div class="cta-row">
         <a class="cta blue" href="#request">Get your first two briefs free</a>
-        <a class="textlink" href="/live/brief.html?city=Chicago&amp;trade=roofing">See a live Chicago brief &rarr;</a>
+        <a class="textlink" href="/live/brief.html?city=Chicago&amp;trade=roofing">See the sample brief &rarr;</a>
       </div>
       <div class="cta-sub">Card required to start &mdash; $0 charged today. First two Monday briefs free; cancel before the third and pay nothing. No contract. Cancel in one click.</div>
     </div>
@@ -757,28 +735,6 @@
   </div>
 </div></section>
 
-<section id="live-preview"><div class="wrap rv">
-  <div class="kicker">Live, not a mockup</div>
-  <h2>This is an example brief. It just loaded.</h2>
-  <p class="lede">No screenshot, no staged demo. The frame below is a live example brief for Chicago roofing —
-  the first 10 jobs, pulled from city permit records when this page loaded, from the same engine that builds a
-  subscriber's Monday brief. The rest of the list is members-only.</p>
-  <div class="brief-frame">
-    <div class="bf-bar">
-      <span class="dotty" style="background:#ff5f57;"></span>
-      <span class="dotty" style="background:#febc2e;"></span>
-      <span class="dotty" style="background:#28c840;"></span>
-      <span class="url">bidwitness.com/live/brief — Chicago &middot; Roofing</span>
-      <span class="bf-live"><i></i>LIVE</span>
-    </div>
-    <iframe src="/live/brief.html?city=Chicago&amp;trade=roofing" loading="lazy"
-      title="Live BidWitness example brief for Chicago roofing — first 10 jobs"></iframe>
-  </div>
-  <div class="cta-row" style="margin-top:22px;">
-    <a class="cta blue" href="/live/brief.html?city=Chicago&amp;trade=roofing">Open the example brief</a>
-    <a class="textlink" href="#radar">Run it for your trade &rarr;</a>
-  </div>
-</div></section>
 
 <section><div class="wrap rv">
   <div class="kicker">The difference</div>

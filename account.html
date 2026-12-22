@@ -166,7 +166,7 @@
       plan.textContent='This membership is not active, so no further briefs will be sent and nothing will be charged.';
     }
 
-    var listUrl='/live/brief.html?city='+encodeURIComponent(j.city)+'&trade='+encodeURIComponent(j.trade)+'&show=all';
+    var listUrl='/live/brief.html?city='+encodeURIComponent(j.city)+'&trade='+encodeURIComponent(j.trade)+'&show=all&e='+encodeURIComponent(email)+'&t='+encodeURIComponent(token);
     document.getElementById('listframe').src=listUrl;
     document.getElementById('fulllink').href=listUrl;
 

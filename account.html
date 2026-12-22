@@ -143,7 +143,8 @@
       : 'Your full live list, your plan, and your cancel control — all in one place.';
     panel.classList.remove('hidden');
     document.getElementById('stagebadge').textContent=
-      stage==='trial' ? 'Free trial' :
+      stage==='pending_card' ? 'Card needed to start' :
+      stage==='trial' ? 'Free trial — card on file' :
       stage==='active' ? 'Membership active' :
       stage==='past_due' ? 'Payment past due' :
       stage==='canceled' ? 'Membership canceled' :
@@ -152,8 +153,10 @@
     document.getElementById('who').textContent=email+' — '+j.city+' · '+j.trade;
     var plan=document.getElementById('planline');
     var period=document.getElementById('periodline');
-    if(stage==='trial'){
-      plan.textContent='Free trial: '+(j.briefs_sent||0)+' of 2 free briefs sent. No charge unless you subscribe after your free briefs.';
+    if(stage==='pending_card'){
+      plan.textContent='Your briefs have not started yet — add your card to start. $0 is charged today, your first two Monday briefs are free, and the first $299 charge lands after the second brief, before the third. Cancel before that charge and pay nothing.';
+    } else if(stage==='trial'){
+      plan.textContent='Free trial: '+(j.briefs_sent||0)+' of 2 free briefs sent. Your card is on file and has not been charged. The first $299 charge lands after your second free brief, before the third — cancel before then and pay nothing.';
     } else if(stage==='active' || stage==='past_due'){
       plan.textContent='BidWitness membership: $299/month, one metro · one trade · one subscriber.';
       period.textContent=demo ? 'Master demo account — no billing period, no charge, and this account is never emailed a brief or counted as a subscriber. Cancel below is simulated and changes nothing.'
@@ -169,7 +172,7 @@
 
     // Subscribe / resubscribe (Stripe Payment Link; prefilled_email is a
     // documented Payment Links URL parameter — docs.stripe.com/payment-links/customize).
-    var PAYLINK='https://buy.stripe.com/cNidR98PLfl1gJ4aWPcAo01?prefilled_email='+encodeURIComponent(email);
+    var PAYLINK='https://buy.stripe.com/cNidR98PLfl1gJ4aWPcAo01?prefilled_email='+encodeURIComponent(email)+'&client_reference_id='+encodeURIComponent(((j.city||'')+'--'+(j.trade||'')).replace(/[^A-Za-z0-9-]/g,'_'));
     var subZone=document.getElementById('subscribezone');
     var subBtn=document.getElementById('subscribebtn');
     var subNote=document.getElementById('subscribenote');
@@ -182,19 +185,20 @@
         subBtn.onclick=function(ev){ ev.preventDefault(); subNote.textContent='Master demo — subscribe simulated. Nothing happened, no checkout opened, and no charge was made.'; };
       } else {
         subBtn.href=PAYLINK;
-        subNote.textContent='Secure checkout by Stripe, with your email prefilled. Please check out with '+email+' so your membership matches this account. Cancel any time from this page.';
+        subNote.textContent='Secure checkout by Stripe, with your email prefilled — $0 charged today. Please check out with '+email+' so your membership matches this account. Cancel any time from this page; cancel before the first charge and pay nothing.';
       }
     }
-    if(stage==='trial') showSubscribe(demo ? 'Subscribe — $299/month (demo)' : 'Subscribe — $299/month');
+    if(stage==='pending_card') showSubscribe('Add card — start two free briefs ($0 today)');
     else if(stage==='canceled') showSubscribe('Resubscribe — $299/month');
     else if(demo) showSubscribe('Subscribe — $299/month (demo)');
+
 
     // Manage billing (active / past_due): ask n8n for a Stripe customer
     // portal session; on any failure show the honest email fallback.
     var billZone=document.getElementById('billingzone');
     var billBtn=document.getElementById('billingbtn');
     var billResult=document.getElementById('billingresult');
-    if(stage==='active' || stage==='past_due'){
+    if(stage==='active' || stage==='past_due' || (stage==='trial' && j.subscription_id)){
       billZone.classList.remove('hidden');
       billBtn.textContent=demo ? 'Manage billing (demo)' : 'Manage billing';
       if(stage==='past_due' && !demo) billResult.textContent='Your last payment did not go through. Update your card to keep your briefs coming.';
@@ -218,10 +222,14 @@
     var cbtn=document.getElementById('confirmbtn');
     var result=document.getElementById('cancelresult');
 
-    if(stage==='trial'){
-      btn.textContent='Stop my trial briefs';
-      ctext.textContent='Stop the free trial briefs for '+email+'? No charge has been made and none will be.';
-      cbtn.textContent='Yes, stop my trial';
+    if(stage==='pending_card'){
+      btn.textContent='Cancel my request';
+      ctext.textContent='Cancel the BidWitness request for '+email+'? No card is on file, no briefs will be sent, and nothing will be charged.';
+      cbtn.textContent='Yes, cancel my request';
+    } else if(stage==='trial'){
+      btn.textContent='Cancel my trial';
+      ctext.textContent='Cancel the free trial for '+email+'? Your card has not been charged and will not be. Briefs stop right away.';
+      cbtn.textContent='Yes, cancel my trial';
     } else if(stage==='active' || stage==='past_due'){
       btn.textContent='Cancel membership';
       ctext.textContent=demo ? 'Master demo — this walks through the paid cancel flow, but it is simulated: no Stripe call, nothing changes, and the demo stays active.'
